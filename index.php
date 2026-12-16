@@ -1,37 +1,39 @@
 <?php
 ini_set('error_reporting', E_ALL);
 error_reporting(E_ALL);
-
 $lenguajes = [
-    "PHP",
-    "Java",
-    "Python",
-    "JavaScript",
-    "C",
-    "Kotlin",
-    "SQL"
+        "PHP" => 1995,
+        "Java" => 1995,
+        "Python" =>  1991,
+        "JavaScript" => 1995,
+        "C" => 1972,
+        "Kotlin" => 2011
 ];
 
 $numeroLenguajes = count($lenguajes);
 $tarjetaLenguajes = "";
 
 
-foreach ($lenguajes as $index => $lenguaje) {
+$annoFecha = (int)date("Y");
+
+foreach ($lenguajes as $lenguaje => $anno) {
+    $haceAnnos = $annoFecha - $anno;
     $tarjetaLenguajes.= <<<HTML
-        <div class="col-4">
+         <div class="col-4">
             <div class="card h-100">
                 <div class="card-body text-center">
                     <div class="display-6 text-primary">&lt;/&gt;</div>
                     <h3 class="card-title">$lenguaje</h3>
                     <p class="card-text text-secondary">Año de aparición</p>
-                  
+                    <p class="fs-4 fw-bold">$anno</p>
+                    <p class="card-text text-secondary">
+                        Hace $haceAnnos años
+                    </p>
                 </div>
             </div>
         </div>
     HTML;
 }
-
-
 
 ?>
 <!DOCTYPE html>
