@@ -2,46 +2,84 @@
 ini_set('error_reporting', E_ALL);
 error_reporting(E_ALL);
 $lenguajes = [
-        "PHP" => 1995,
-        "Java" => 1995,
-        "Python" =>  1991,
-        "JavaScript" => 1995,
-        "C" => 1972,
-        "Kotlin" => 2011
+        "PHP" => [
+                "year" => 1995,
+                "descripcion" => "Desarrollo web en el servidor",
+                "imagen" => "img/php.svg",
+                "web" => "https://www.php.net"
+        ],
+        "Java" => [
+                "year" => 1995,
+                "descripcion" => "Aplicaciones multiplataforma",
+                "imagen" => "img/java.svg",
+                "web" => "https://www.java.com"
+        ],
+        "Python" => [
+                "year" => 1991,
+                "descripcion" => "Inteligencia artificial y automatización",
+                "imagen" => "img/python.svg",
+                "web" => "https://www.python.org"
+        ],
+        "JavaScript" => [
+                "year" => 1995,
+                "descripcion" => "Aplicaciones web interactivas",
+                "imagen" => "img/javascript.svg",
+                "web" => "https://developer.mozilla.org/es/docs/Web/JavaScript"
+        ],
+        "C" => [
+                "year" => 1972,
+                "descripcion" => "Programación de sistemas",
+                "imagen" => "img/c.svg",
+                "web" => "https://www.open-std.org/jtc1/sc22/wg14/"
+        ],
+        "Kotlin" => [
+                "year" => 2011,
+                "descripcion" => "Aplicaciones Android y multiplataforma",
+                "imagen" => "img/kotlin.svg",
+                "web" => "https://kotlinlang.org"
+        ]
 ];
-
 $numeroLenguajes = count($lenguajes);
-$tarjetaLenguajes = "";
+$tarjetaLenguajes="";
+foreach ($lenguajes as $lenguaje => $datosLenguaje) {
 
 
-$annoFecha = (int)date("Y");
-
-foreach ($lenguajes as $lenguaje => $anno) {
-    $haceAnnos = $annoFecha - $anno;
-    $tarjetaLenguajes.= <<<HTML
-         <div class="col-4">
-            <div class="card h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-primary">&lt;/&gt;</div>
-                    <h3 class="card-title">$lenguaje</h3>
-                    <p class="card-text text-secondary">Año de aparición</p>
-                    <p class="fs-4 fw-bold">$anno</p>
-                    <p class="card-text text-secondary">
-                        Hace $haceAnnos años
-                    </p>
-                </div>
+    $tarjetaLenguajes.=<<<HTML
+     <div class="col-4">
+        <div class="card h-100">
+            <img src="{$datosLenguaje["imagen"]}"
+                 alt="$lenguaje"
+                 class="card-img-top w-25 mx-auto mt-3">
+    
+            <div class="card-body text-center d-flex flex-column">
+                <h3 class="card-title">$lenguaje</h3>
+                <p class="card-text text-secondary">
+                    Año de aparición: {$datosLenguaje["year"]}
+                </p>
+                <p class="card-text">
+                    {$datosLenguaje["descripcion"]}
+                </p>
+                <a href="{$datosLenguaje["web"]}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary mt-auto">
+                    Página oficial
+                </a>
             </div>
         </div>
-    HTML;
+</div>
+HTML;
+
 }
 
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mi catálogo de lenguajes</title>
+    <title>Catálogo de lenguajes</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -52,10 +90,12 @@ foreach ($lenguajes as $lenguaje => $anno) {
 <!-- Presentación de resultados (Output) -->
 <div class="container mt-4">
 
-    <h1>Lenguajes de programación</h1>
+    <h1>Catálogo de lenguajes de programación</h1>
+
     <p>Tenemos <?=$numeroLenguajes?> lenguajes en nuestro catálogo.</p>
 
     <hr>
+
     <div class="row g-3">
 
         <?=$tarjetaLenguajes?>
